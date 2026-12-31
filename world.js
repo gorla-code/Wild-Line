@@ -8,7 +8,7 @@ function buildWorld(ri,seed){
  const coarse=path.filter((p,i)=>i%4==0);
  const dist=(x,z)=>Math.sqrt(coarse.reduce((m,p)=>Math.min(m,(p.x-x)**2+(p.z-z)**2),1e9));
  const H=(x,z)=>{let h=R.hill*(Math.sin(x*.021+seed)*Math.cos(z*.017)+.3*Math.sin(x*.05+z*.043));const d=dist(x,z);
-  if(d>18)h+=Math.min(1,(d-18)/60)*R.hill*3*Math.abs(Math.sin(x*.031)*Math.sin(z*.027));return h};
+  if(d>18)h+=Math.min(1,(d-18)/60)*R.hill*3*Math.abs(Math.sin(x*.031)*Math.sin(z*.027));return typeof lakeBed=='function'?lakeBed(x,z,h,path,R.hill,seed):h};
  const paint=(g,c)=>{const col=new THREE.Color(c),a=[];for(let i=0;i<g.attributes.position.count;i++){const k=.85+rnd()*.3;a.push(col.r*k,col.g*k,col.b*k)}g.setAttribute('color',new THREE.Float32BufferAttribute(a,3))};
  const ground=(g,c,extra)=>{paint(g,c);g.computeVertexNormals();const m=new THREE.Mesh(g,mat(0xffffff,{vertexColors:true,side:2,...extra}));m.receiveShadow=true;scene.add(m)};
  const tg=new THREE.PlaneGeometry(800,800,160,160);tg.rotateX(-Math.PI/2);const tp=tg.attributes.position;

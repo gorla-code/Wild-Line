@@ -18,7 +18,7 @@ function buildWorld(ri,seed){
   for(const s of[-7,-2.5,2.5,7]){const x=p.x-t.z*s,z=p.z+t.x*s;rv.push(x,H(x,z)+.2,z)}
   if(i<N)for(let j=0;j<3;j++){const a=i*4+j;ix.push(a,a+1,a+4,a+1,a+5,a+4)}}
  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(rv,3));rg.setIndex(ix);ground(rg,R.road,{polygonOffset:true,polygonOffsetFactor:-2});
- const spots=[];while(spots.length<900){const x=rnd()*700-350,z=rnd()*700-350;if(dist(x,z)>12)spots.push({x,z,y:H(x,z),s:.6+rnd(),r:rnd()*6})}
+ const spots=[];while(spots.length<900){const x=rnd()*700-350,z=rnd()*700-350;if(dist(x,z)>12&&spots.every(p=>(p.x-x)**2+(p.z-z)**2>64))spots.push({x,z,y:H(x,z),s:.6+rnd(),r:rnd()*6})}
  const inst=(geo,color,list,dy,extra)=>{const m=new THREE.InstancedMesh(geo,mat(color,extra),list.length),o=new THREE.Object3D();list.forEach((p,i)=>{o.position.set(p.x,p.y+dy*p.s,p.z);o.rotation.set(0,p.r,0);o.scale.setScalar(p.s);o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.castShadow=true;scene.add(m)};
  const trees=spots.slice(0,650),C=(a,b,h,s=7)=>new THREE.CylinderGeometry(a,b,h,s),K=(r,h)=>new THREE.ConeGeometry(r,h,7);
  const T={pine:[[C(.3,.5,3),0x5a3d25,1.5],[K(2.4,5),0x1f4d2b,4.5],[K(1.8,4),0x2c6238,6.5]],cactus:[[C(.45,.5,4),0x3d7a3f,2],[C(1.3,.3,.7),0x3d7a3f,2.6]],
